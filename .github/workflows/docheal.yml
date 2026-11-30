@@ -1,0 +1,40 @@
+name: docheal
+
+on:
+  pull_request:
+    paths:
+      - "**/*.py"
+      - "**/*.md"
+      - "config*.yml"
+      - "config*.yaml"
+      - "config*.json"
+      - "config*.toml"
+      - ".env.example"
+
+permissions:
+  contents: write       # create fix branches & commits
+  pull-requests: write  # open fix PRs & comment
+
+concurrency:
+  group: docheal-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # full history for merge-base & diff
+
+      - name: Run docheal
+        uses: ./
+        with:
+          api_key: ${{ secrets.GEMINI_API_KEY }}
+          model: ${{ vars.DOCHEAL_MODEL || 'gemini-3.5-flash' }}
+          threshold: "0.85"
+          auto_fix: "true"
+          max_sections: "25"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

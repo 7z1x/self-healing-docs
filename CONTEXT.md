@@ -37,7 +37,8 @@ atau menandai untuk direview manusia.
 ## Peta file
 config.py, models.py, gitutil.py | Fase 1: code_parser.py, doc_parser.py, embeddings.py, graph.py |
 Fase 2: changes.py, pipeline.py, prompts.py, llm.py, retry.py | Fase 3: repair.py |
-Fase 4: action.py, github_client.py, report.py, cli.py
+Fase 4: action.py, github_client.py, report.py, cli.py, action.yml, Dockerfile, .dockerignore,
+.github/workflows/docheal.yml
 
 ## Status
 - [x] **Fase 1 selesai & diuji** (`tests/test_phase1.py`, 11 test lulus; ruff bersih).
@@ -49,10 +50,16 @@ Fase 4: action.py, github_client.py, report.py, cli.py
 - [x] **Fase 2 selesai & diuji** (`tests/test_phase2.py`; total 27 test lulus). Gemini diuji dengan
       client tiruan, bukan API asli.
 - [x] **Fase 3 selesai & diuji** (`tests/test_phase3.py`; total 51 test lulus).
-- [~] Fase 4: `action.py`, `github_client.py`, `report.py`, `cli.py` ditulis, belum diuji/di-commit.
-- [ ] Belum ada: test fase 4, action.yml, Dockerfile, .dockerignore, workflows, eval/,
-      scripts/demo.py, README.md (masih kosong), PANDUAN.md, LICENSE, docs/DEMO_SCRIPT.md
-- [ ] Belum pernah dipanggil ke API Gemini asli (tidak ada API key di sesi pembuatan).
+- [x] **Fase 4 selesai & diuji** (`tests/test_phase4.py`; 16 test lulus; ruff bersih).
+      File: `action.py` (entry point Action baca event PR, jalan pipeline, post hasil),
+      `github_client.py` (bikin branch fix, commit, PR, komentar; deteksi fork),
+      `report.py` (format komentar PR + body PR fix; summary line),
+      `cli.py` (`docheal check` & `docheal index`; mode `--offline`, `--json`, `--apply`),
+      `action.yml` (input: api_key, model, threshold, auto_fix, max_sections, doc_globs, code_globs),
+      `Dockerfile` (python:3.11-slim, PYTHONSAFEPATH=1, entrypoint `docheal.action`),
+      `.dockerignore`, `.github/workflows/docheal.yml` (trigger PR, checkout v7, concurrency group).
+      Catatan: belum pernah dijalankan di GitHub Actions sungguhan (butuh secret GEMINI_API_KEY).
+      GitHub client diuji pakai MagicMock; pipeline integritas diuji end-to-end via CLI.
 
 ## Repo
 Target: `github.com/7z1x/self-healing-docs` (user yang membuat repo kosong; sesi AI ini tidak
@@ -63,10 +70,19 @@ diizinkan membuat repo baru). Push ke `main`, satu commit per fase. Tidak perlu 
 - Method bernama generik (`run`, `name`) hanya di-link bila kelasnya disebut atau file-nya disebut.
 
 ## Langkah berikutnya
-Fase 4: buat action.yml, Dockerfile, .dockerignore, `.github/workflows/`, `tests/test_phase4.py`,
-update file ini, commit, push.
+Fase 5: uji di repo open-source nyata (fork FastAPI/Pydantic/typer); buat `eval/` dengan kasus uji;
+ukur TP, FP, FN, kualitas koreksi; tulis hasilnya di README. Setelah itu Fase 6: polish README,
+PANDUAN.md, docs/DEMO_SCRIPT.md, LICENSE, dan skrip demo `scripts/demo.py`.
 
 ## Perintah
     python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
     pip install -e ".[dev]"
     pytest && ruff check .
+
+## Catatan serah-terima fase 4
+- Semua test fase 1–4 lulus: **67 test, 0 gagal**. Ruff bersih.
+- Python 3.13 dipakai untuk uji lokal (3.15 terlalu baru untuk onnxruntime; 3.12 juga OK).
+- Commit terakhir: fase 4 (action.yml, Dockerfile, .dockerignore, workflow, 4 modul, test).
+- Untuk uji sungguhan: set secret `GEMINI_API_KEY` di repo GitHub, lalu buka PR yang mengubah `.py`.
+- `docheal check --offline` bisa dipakai untuk demo tanpa API Gemini (name-matching saja, tanpa
+  verifikasi LLM; hasilnya hanya "suspect" tanpa label accurate/fixed/review).

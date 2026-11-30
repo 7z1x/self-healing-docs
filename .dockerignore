@@ -1,0 +1,14 @@
+.git
+.github
+docheal.egg-info
+__pycache__
+*.pyc
+.venv
+venv
+.pytest_cache
+.ruff_cache
+.chroma
+.docheal
+tests
+*.md
+!README.md

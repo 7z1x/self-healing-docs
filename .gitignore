@@ -1,15 +1,29 @@
+# Python
 __pycache__/
-*.pyc
-.venv/
-venv/
-.env
+*.py[cod]
 *.egg-info/
+.eggs/
 build/
 dist/
+
+# Virtual env
+.venv/
+venv/
+env/
+
+# Test / lint cache
 .pytest_cache/
 .ruff_cache/
-.docheal/chroma/
-.docheal/report.md
-.docheal/report.json
-demo-workspace/
-eval/results.json
+.mypy_cache/
+
+# docheal local data
+.docheal/
+.chroma/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

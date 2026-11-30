@@ -1,0 +1,46 @@
+name: docheal
+description: Detects documentation made stale by code changes and auto-fixes it with Gemini.
+branding:
+  icon: "refresh-cw"
+  color: "blue"
+
+inputs:
+  api_key:
+    description: "Gemini API key (or set GEMINI_API_KEY)."
+    required: true
+  model:
+    description: "Gemini model to use (default: gemini-3.5-flash)."
+    required: false
+    default: "gemini-3.5-flash"
+  threshold:
+    description: "Confidence threshold for auto-fix (0–1)."
+    required: false
+    default: "0.85"
+  auto_fix:
+    description: "Open a PR for high-confidence fixes (fork PRs get comments only)."
+    required: false
+    default: "true"
+  max_sections:
+    description: "Maximum sections checked per run (cost guard)."
+    required: false
+    default: "25"
+  doc_globs:
+    description: "Comma-separated glob patterns for docs."
+    required: false
+    default: "*.md,docs/**/*.md"
+  code_globs:
+    description: "Comma-separated glob patterns for code."
+    required: false
+    default: "**/*.py"
+
+outputs:
+  stale_sections:
+    description: "JSON list of section IDs that are not accurate."
+  summary:
+    description: "One-line human-readable summary."
+
+runs:
+  using: "docker"
+  image: "Dockerfile"
+  env:
+    GEMINI_API_KEY: ${{ inputs.api_key }}
