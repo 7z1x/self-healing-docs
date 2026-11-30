@@ -48,8 +48,9 @@ Fase 4: action.py, github_client.py, report.py, cli.py
       Catatan: angka itu jumlah link, BUKAN ukuran akurasi.
 - [x] **Fase 2 selesai & diuji** (`tests/test_phase2.py`; total 27 test lulus). Gemini diuji dengan
       client tiruan, bukan API asli.
-- [~] Fase 3-4: kode sudah ditulis, belum diuji (repair.py ikut commit Fase 2 karena diimpor pipeline).
-- [ ] Belum ada: test fase 3-4, action.yml, Dockerfile, .dockerignore, workflows, eval/,
+- [x] **Fase 3 selesai & diuji** (`tests/test_phase3.py`; total 51 test lulus).
+- [~] Fase 4: `action.py`, `github_client.py`, `report.py`, `cli.py` ditulis, belum diuji/di-commit.
+- [ ] Belum ada: test fase 4, action.yml, Dockerfile, .dockerignore, workflows, eval/,
       scripts/demo.py, README.md (masih kosong), PANDUAN.md, LICENSE, docs/DEMO_SCRIPT.md
 - [ ] Belum pernah dipanggil ke API Gemini asli (tidak ada API key di sesi pembuatan).
 
@@ -62,7 +63,7 @@ diizinkan membuat repo baru). Push ke `main`, satu commit per fase. Tidak perlu 
 - Method bernama generik (`run`, `name`) hanya di-link bila kelasnya disebut atau file-nya disebut.
 
 ## Langkah berikutnya
-Tulis `tests/test_phase3.py` (repair.py, pipeline.check_section, replace_sections), perbaiki bug,
+Fase 4: buat action.yml, Dockerfile, .dockerignore, `.github/workflows/`, `tests/test_phase4.py`,
 update file ini, commit, push.
 
 ## Perintah
