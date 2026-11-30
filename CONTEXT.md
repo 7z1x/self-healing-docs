@@ -46,8 +46,10 @@ Fase 4: action.py, github_client.py, report.py, cli.py
       2231 link, ±3 dtk. Awalnya typer menghasilkan 41.170 link (nama generik seperti `main`);
       sudah diperbaiki di `graph.name_score`.
       Catatan: angka itu jumlah link, BUKAN ukuran akurasi.
-- [~] Fase 2-4: kode sudah ditulis, belum diuji.
-- [ ] Belum ada: test fase 2-4, action.yml, Dockerfile, .dockerignore, workflows, eval/,
+- [x] **Fase 2 selesai & diuji** (`tests/test_phase2.py`; total 27 test lulus). Gemini diuji dengan
+      client tiruan, bukan API asli.
+- [~] Fase 3-4: kode sudah ditulis, belum diuji (repair.py ikut commit Fase 2 karena diimpor pipeline).
+- [ ] Belum ada: test fase 3-4, action.yml, Dockerfile, .dockerignore, workflows, eval/,
       scripts/demo.py, README.md (masih kosong), PANDUAN.md, LICENSE, docs/DEMO_SCRIPT.md
 - [ ] Belum pernah dipanggil ke API Gemini asli (tidak ada API key di sesi pembuatan).
 
@@ -60,8 +62,8 @@ diizinkan membuat repo baru). Push ke `main`, satu commit per fase. Tidak perlu 
 - Method bernama generik (`run`, `name`) hanya di-link bila kelasnya disebut atau file-nya disebut.
 
 ## Langkah berikutnya
-Tulis `tests/test_phase2.py` (changes.py, pipeline.find_suspects, llm.py, retry.py), perbaiki bug,
-update file ini, commit.
+Tulis `tests/test_phase3.py` (repair.py, pipeline.check_section, replace_sections), perbaiki bug,
+update file ini, commit, push.
 
 ## Perintah
     python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
