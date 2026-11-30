@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.docheal/chroma/
+.docheal/report.md
+.docheal/report.json
+demo-workspace/
+eval/results.json
