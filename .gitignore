@@ -27,3 +27,7 @@ Thumbs.db
 # IDE
 .vscode/
 .idea/
+
+# Private / local-only docs
+CONTEXT.md
+project_4_self_healing_technical_documentation.md
